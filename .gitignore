@@ -2,6 +2,7 @@ node_modules/
 dist/
 target/
 saves/
+.netlify/
 .env*
 .idea/
 *.log
