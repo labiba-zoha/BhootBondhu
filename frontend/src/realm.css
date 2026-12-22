@@ -1,0 +1,100 @@
+.realmTop {
+  position: fixed;
+  left: 3%;
+  top: 3%;
+  pointer-events: none;
+  display: grid;
+  gap: 2px;
+  border: 1px solid #ffdaa94d;
+  color: #ffe8ab;
+  background: #14132ce8;
+  padding: 9px 17px;
+  border-radius: 18px;
+  font: 600 15px Fredoka;
+}
+.realmTop span:first-child {
+  font-size: 20px;
+  color: #fff5eb;
+}
+.actions,
+.cross {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.upgrade {
+  width: 100%;
+  text-align: left;
+  display: block;
+}
+.upgrade b {
+  color: #ffd085;
+  float: right;
+}
+.lab {
+  display: grid;
+  width: min(100%, 46dvh);
+  margin: 12px auto;
+  border: 4px solid #462e51;
+  background: #150b21;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.lab span {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  line-height: 1;
+  font-size: clamp(11px, 2.4vh, 19px);
+  cursor: pointer;
+  color: #ffdb76;
+  touch-action: manipulation;
+}
+.lab .wall {
+  background: linear-gradient(#553457, #302439);
+  border-top: 2px solid #724364;
+}
+.lab .you {
+  background: #ffde9a;
+  color: #291834;
+  border-radius: 50%;
+}
+.lab .danger {
+  background: #cb3155;
+  color: white;
+  border-radius: 50%;
+}
+.lab .gate {
+  color: #56ffe3;
+  background: #20685e;
+}
+.cross {
+  margin: 9px 0;
+}
+.cross button {
+  padding: 9px 17px;
+  font-size: 19px;
+}
+#root:has(.realmTop) #top {
+  justify-content: flex-end;
+}
+@media (max-width: 670px) {
+  .realmTop {
+    top: 78px;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .realmTop span:first-child {
+    font-size: 15px;
+  }
+  #bottom button,
+  #bottom .primary {
+    min-width: 0;
+    font-size: 14px;
+    padding: 12px;
+  }
+  #root:has(.realmTop) #top .chip {
+    display: none;
+  }
+}

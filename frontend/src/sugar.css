@@ -1,0 +1,143 @@
+#root .panel {
+  background: radial-gradient(ellipse at 50% 0%, #413363, #1c1637 74%);
+  border: 1px solid #a698d688;
+  border-radius: 25px;
+}
+#root .panel:has(.realms, .crossing) {
+  width: min(590px, 100%);
+}
+#root .realms .actions button {
+  padding: 8px 13px;
+}
+.portals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-bottom: 15px;
+}
+#root .portals button {
+  background: linear-gradient(130deg, var(--hue), #18152e);
+  text-align: left;
+  padding: 14px;
+  border: 1px solid #e4c59055;
+  margin: 0;
+}
+#root .portals button:disabled {
+  opacity: 0.85;
+  color: #d8cfe4;
+  filter: saturate(0.48);
+}
+.portals b {
+  display: block;
+  font: 600 17px Fredoka;
+}
+.portals small,
+.formrow small {
+  display: block;
+  color: #dfd6ed;
+  font: 700 13px Nunito;
+  line-height: 1.3;
+  margin-top: 5px;
+}
+.formrow,
+.piku {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 10px;
+}
+.formrow .portrait,
+.piku .portrait {
+  width: 74px;
+}
+#root .portalButton {
+  background: #5b4280;
+  color: #ffdc96;
+  border: 1px solid #daab78;
+}
+.realms details {
+  background: #18132b99;
+  border-radius: 13px;
+  margin: 10px 0;
+  padding: 13px;
+}
+.realms summary {
+  color: #ffda93;
+  cursor: pointer;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  margin: 10px auto;
+  max-width: min(100%, 54dvh);
+  background: radial-gradient(ellipse at top, var(--hue), #100e25);
+  border: 3px solid var(--hue);
+  border-radius: 14px;
+  overflow: hidden;
+}
+#root .board button {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: clamp(15px, 3.2vmin, 24px);
+  color: #ffecbb;
+  line-height: 1;
+  border: 1px solid #ffffff0d;
+  border-radius: 3px;
+  margin: 0;
+  background: #ffffff08;
+  box-shadow: none;
+}
+#root .board button:hover {
+  background: #ffffff30;
+}
+#root .board .barrier {
+  background: #0f092799;
+}
+#root .board .thorn {
+  color: #627396;
+  background: #160f28;
+}
+.board canvas {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 5px #fff7ba);
+  mask-image: none;
+}
+#root .album button {
+  background: linear-gradient(#463562, #231b3a);
+}
+#root .portrait {
+  mask-image: none;
+}
+#root .touchSpirit canvas {
+  width: 83%;
+  left: 9%;
+  top: 9%;
+}
+@media (max-width: 530px) {
+  #root #bottom .row {
+    gap: 5px;
+  }
+  #root #bottom button {
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+  #root .realms .actions button {
+    padding: 7px 9px;
+    font-size: 13px;
+  }
+  #root .portals button {
+    padding: 10px 7px;
+  }
+  #root .portals b {
+    font-size: 15px;
+  }
+  #root .panel:has(.realms, .crossing) {
+    padding: 25px 10px 15px;
+  }
+}

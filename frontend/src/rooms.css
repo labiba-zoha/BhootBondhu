@@ -1,0 +1,205 @@
+.panel:has(.quarters) {
+  width: min(570px, 100%);
+  padding: 18px 15px;
+}
+.quarters h2 {
+  margin: 5px 0 13px;
+  font-size: clamp(20px, 5vw, 29px);
+}
+.interior {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid #d9a6bc66;
+}
+.interior svg {
+  width: 100%;
+  display: block;
+}
+.interior canvas {
+  position: absolute;
+  width: 35%;
+  left: 32%;
+  top: 19%;
+  animation: bob 3s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(-6%);
+  }
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  justify-content: center;
+  margin-top: 13px;
+}
+.tools button {
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 13px;
+}
+.tools:first-of-type button {
+  text-transform: capitalize;
+}
+.interior + .tools button {
+  text-transform: capitalize;
+  flex: 1;
+}
+.options button {
+  background: #463663;
+}
+.options button[aria-pressed="true"] {
+  background: #ffcf92;
+  color: #321e43;
+}
+.foot {
+  border-top: 1px solid #ffffff30;
+  padding-top: 12px;
+}
+.memory canvas {
+  display: block;
+  margin: auto;
+  animation: bob 4s ease-in-out infinite;
+}
+.panel:has(.memory) {
+  background: radial-gradient(ellipse at 50% 30%, #553353, #16112a 70%);
+  border-color: #efa68499;
+}
+.memory p {
+  font:
+    italic 20px/1.55 Georgia,
+    serif;
+  color: #ffe4ce;
+  animation: appear 0.65s both;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@media (max-width: 450px) {
+  .tools button {
+    font-size: 12px;
+    padding: 9px 7px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  .panel:has(.quarters) {
+    padding: 19px 9px;
+  }
+  .memory p {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .interior canvas,
+  .memory canvas,
+  .memory p {
+    animation: none;
+  }
+}
+.portrait {
+  width: 144px;
+  max-width: 100%;
+  mask-image: linear-gradient(black 80%, transparent);
+}
+.album small {
+  display: block;
+  color: #ecb1a8;
+  font-size: 11px;
+}
+.album button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: radial-gradient(ellipse at top, #45324c, #100f20);
+}
+.bond {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  margin-top: 7px;
+}
+.bond progress {
+  accent-color: #ea718b;
+  min-width: 30px;
+  flex: 1;
+}
+.bond button {
+  padding: 6px 15px;
+}
+.interior .touchSpirit,
+.interior .touchSpirit:hover {
+  position: absolute;
+  left: 27%;
+  top: 3%;
+  width: 46%;
+  aspect-ratio: 1;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  outline: none;
+  padding: 0;
+}
+.interior .touchSpirit canvas {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.petHeart {
+  position: absolute;
+  left: 53%;
+  top: 38%;
+  font-size: 32px;
+  color: #ff5f7d;
+  text-shadow: 0 0 12px #fff;
+  pointer-events: none;
+  animation: pet 1.3s both;
+}
+@keyframes pet {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-75px);
+    opacity: 0;
+  }
+}
+@media (max-width: 480px) {
+  #root h1 {
+    font-size: 10vw;
+  }
+  #root .album {
+    grid-template-columns: 1fr 1fr;
+  }
+  #root .album canvas {
+    margin: auto;
+    width: min(100%, 130px);
+  }
+}
+.quarters .bond + .tools button {
+  text-transform: capitalize;
+}
+@media (orientation: portrait) {
+  #root #title {
+    left: 5%;
+    width: 90%;
+    max-width: 90%;
+    top: 27%;
+  }
+  #root #title h1 {
+    font-size: 10.8vw;
+  }
+  #root #title .row {
+    flex-wrap: wrap;
+  }
+  #root #title .primary {
+    min-width: 0;
+    padding: 11px 17px;
+  }
+}

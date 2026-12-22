@@ -1,0 +1,282 @@
+.city,
+.streets,
+.curtain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.city {
+  z-index: 100;
+  background: #14152c;
+  user-select: none;
+  font:
+    600 16px Fredoka,
+    sans-serif;
+}
+.streets {
+  touch-action: none;
+  cursor: crosshair;
+}
+.cityhead,
+.cityfoot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  background: #17152cf2;
+  border: 1px solid #eac0aa59;
+  box-shadow: 0 5px 18px #110f255e;
+  border-radius: 22px;
+  padding: 7px;
+  max-width: 98%;
+  width: max-content;
+  gap: 14px;
+  text-align: center;
+}
+.cityhead {
+  top: 8px;
+  padding-right: 15px;
+}
+.cityhead > b,
+.city em {
+  color: #ffce76;
+  font-style: normal;
+}
+.cityfoot {
+  bottom: 12px;
+  flex-direction: column;
+  gap: 5px;
+}
+.city small {
+  display: block;
+  color: #e9cff7;
+  font:
+    700 13px Nunito,
+    sans-serif;
+}
+.cityrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.city button {
+  padding: 10px 14px;
+  font:
+    600 16px Fredoka,
+    sans-serif;
+  min-width: 0;
+}
+.city button.primary {
+  background: linear-gradient(#ffe4a4, #ffad68);
+  color: #351e3f;
+}
+.city button.hint {
+  background: none;
+  color: #ffdb96;
+  border: 0;
+  box-shadow: none;
+  padding: 4px;
+}
+.curtain {
+  display: grid;
+  place-items: center;
+  background: #100b26a6;
+  backdrop-filter: blur(4px);
+}
+.curtain section {
+  position: relative;
+  width: min(476px, 95vw);
+  max-height: 94dvh;
+  overflow: auto;
+  padding: 34px 20px 24px;
+  border: 2px solid #ab86a6;
+  border-radius: 32px;
+  background: radial-gradient(ellipse at top, #543967, #211a3c 87%);
+  text-align: center;
+  box-shadow: 0 16px 50px #100c276e;
+}
+.city .exitCity {
+  position: absolute;
+  right: 9px;
+  top: 8px;
+  padding: 3px 11px;
+  font-size: 24px;
+}
+.city h2 {
+  font: 600 clamp(22px, 6vw, 32px) Fredoka;
+  margin: 8px 0 16px;
+  color: #ffdfa1;
+}
+.city p {
+  font: 700 17px/1.55 Nunito;
+  margin: 12px 0 19px;
+}
+#root .city .portrait {
+  width: 120px;
+  height: 120px;
+  display: inline-block;
+  position: static;
+  margin: 0;
+}
+.citylist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.citylist button {
+  text-align: left;
+  display: grid;
+  gap: 5px;
+  background: #241d41;
+}
+.note {
+  border-left: 3px solid #ffb273;
+  text-align: left;
+  padding-left: 12px;
+}
+.note b {
+  color: #ffc986;
+}
+.marsh,
+.nursery {
+  height: min(295px, 46dvh);
+  min-height: 155px;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  touch-action: none;
+  background: radial-gradient(ellipse at bottom, #387c71, #142f43);
+  box-shadow: inset 0 0 20px #0e1635;
+}
+.marsh.dive {
+  background: linear-gradient(#417f9e, #132446);
+}
+.marsh i,
+.marsh button,
+.nursery span,
+.nursery button {
+  position: absolute;
+}
+.marsh i {
+  color: #89ebd164;
+  font-size: 35px;
+}
+.marsh button,
+.city .ball {
+  border: 0;
+  box-shadow: none;
+  color: #ffeb8d;
+  background: radial-gradient(#ffba4a88, transparent 70%);
+  font-size: 30px;
+  animation: floatCity 2.2s infinite alternate ease-in-out;
+  padding: 7px 13px;
+}
+.nursery {
+  background: radial-gradient(ellipse at 50% 48%, #b67989, #422e61 70%);
+  cursor: grab;
+}
+.nursery span {
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  font-size: 34px;
+}
+.crib {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  margin: -64px;
+  border-bottom: 18px solid #e9ad89;
+  background: #f6bfab66;
+  border-radius: 60%;
+  width: 128px;
+  height: 129px;
+}
+.nursery strong {
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  width: 100%;
+}
+.city .ball {
+  animation: floatCity 1.1s infinite alternate;
+  top: 55%;
+  border-radius: 50%;
+  background: #ca4e75;
+}
+@keyframes floatCity {
+  to {
+    transform: translate(14px, -25px);
+  }
+}
+@media (max-width: 585px) {
+  .city button {
+    font-size: 14px;
+    padding: 10px 8px;
+  }
+  .cityrow {
+    gap: 5px;
+  }
+  .cityhead {
+    gap: 8px;
+  }
+  .cityfoot .cityrow {
+    flex-wrap: nowrap;
+  }
+  .cityfoot small {
+    font-size: 12px;
+  }
+  #root #top .row {
+    gap: 4px;
+  }
+  #root #top button {
+    font-size: 12px;
+    padding: 9px 6px;
+  }
+  #root #top {
+    max-width: 97%;
+    left: 1.5%;
+    right: 1.5%;
+  }
+}
+.vows {
+  position: relative;
+  display: flex;
+  height: 245px;
+  touch-action: none;
+  background: radial-gradient(ellipse at top, #965164, #371b40);
+  border-radius: 20px;
+  padding-top: 14px;
+}
+.vows div {
+  width: 50%;
+  position: relative;
+}
+.vows b {
+  display: block;
+}
+.vows span,
+.vows button {
+  position: absolute;
+  left: 50%;
+  top: 82%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.vows span,
+.vows button:not(.primary) {
+  font-size: 25px;
+  color: #ffcc54;
+  text-shadow: 0 2px 4px #84304c;
+}
+.vows span {
+  top: 40%;
+}
+.vows button:not(.primary) {
+  cursor: grab;
+  touch-action: none;
+  background: #923954;
+}
